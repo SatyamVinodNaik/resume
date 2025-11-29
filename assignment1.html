@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Resume & Bio-Data | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['"Outfit"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        },
+                        dark: {
+                            bg: '#0f172a',
+                            text: '#f8fafc',
+                        }
+                    },
+                    animation: {
+                        'slide-up': 'slideUp 0.55s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { transform: 'translateY(25px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%,100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: rgba(148, 163, 184, 0.25);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 1rem;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.09);
+        }
+
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            border-color: rgba(51, 65, 85, 0.8);
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+        }
+
+        .page.active-page {
+            display: block;
+            opacity: 1;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #0ea5e9, #a855f7);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col dark:bg-dark-bg dark:text-dark-text">
+
+    <!-- Background blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div
+            class="absolute top-0 left-1/4 w-80 h-80 bg-blue-400/20 rounded-full blur-3xl mix-blend-multiply animate-float dark:bg-blue-900/25">
+        </div>
+        <div
+            class="absolute top-0 right-1/4 w-80 h-80 bg-purple-400/20 rounded-full blur-3xl mix-blend-multiply animate-float dark:bg-purple-900/25">
+        </div>
+        <div
+            class="absolute -bottom-28 left-1/3 w-80 h-80 bg-pink-400/20 rounded-full blur-3xl mix-blend-multiply animate-float dark:bg-pink-900/25">
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 w-full z-50 glass shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer"
+                    onclick="$('[data-target=\'homePage\']').trigger('click')">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
+                        P
+                    </div>
+                    <span class="font-heading font-bold text-xl">Portfolio<span
+                            class="text-primary-500">.</span></span>
+                </div>
+
+                <!-- Desktop nav -->
+                <nav
+                    class="hidden md:flex space-x-1 bg-slate-100/60 dark:bg-slate-800/60 p-1 rounded-full border border-slate-200 dark:border-slate-700">
+                    <button
+                        class="nav-btn px-5 py-2 rounded-full text-sm font-medium bg-white dark:bg-slate-700 shadow-sm text-primary-600 dark:text-white"
+                        data-target="homePage">
+                        Home
+                    </button>
+                    <button
+                        class="nav-btn px-5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-white"
+                        data-target="resumePage">
+                        Resume
+                    </button>
+                    <button
+                        class="nav-btn px-5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-white"
+                        data-target="bioPage">
+                        Bio-Data
+                    </button>
+                </nav>
+
+
+                    <button id="mobileMenuBtn"
+                        class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile nav -->
+        <div id="mobileNav"
+            class="md:hidden hidden border-t border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button
+                    class="nav-btn block w-full text-left px-3 py-2 rounded-md text-base font-medium text-primary-600 bg-slate-50 dark:bg-slate-800"
+                    data-target="homePage">
+                    Home
+                </button>
+                <button
+                    class="nav-btn block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    data-target="resumePage">
+                    Resume
+                </button>
+                <button
+                    class="nav-btn block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    data-target="bioPage">
+                    Bio-Data
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 pt-24 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+
+        <!-- HOME -->
+        <section id="homePage" class="page active-page">
+            <div class="max-w-4xl mx-auto text-center space-y-8 py-10">
+                <div class="relative inline-block group">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-primary-600 to-purple-600 rounded-full blur opacity-25 group-hover:opacity-50 transition">
+                    </div>
+                    <div
+                        class="relative w-70 h-70 sm:w-80 sm:h-80 mx-auto rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-xl">
+                        <!-- Your own profile picture -->
+                        <img src="profile.jpg" alt="Profile photo of Satyam Vinod Naik"
+                            class="w-full h-full object-cover bg-slate-100 dark:bg-slate-700">
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-heading font-bold">
+                        Hello, I'm <span class="text-gradient">Satyam Vinod Naik</span>
+                    </h1>
+                    <p
+                        class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                        A passionate <span class="font-semibold text-slate-800 dark:text-slate-200">Computer
+                            Science Student</span> interested in web development and problem solving.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center pt-3">
+                    <button
+                        class="px-8 py-3.5 rounded-full bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-semibold shadow-lg shadow-primary-500/30 transition transform hover:-translate-y-1"
+                        onclick="$('[data-target=\'resumePage\']').trigger('click')">
+                        View Resume
+                    </button>
+                    <button
+                        class="px-8 py-3.5 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-sm"
+                        onclick="$('[data-target=\'bioPage\']').trigger('click')">
+                        View Bio-Data
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUME -->
+        <section id="resumePage" class="page">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Sidebar -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-heading font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-address-card text-primary-500"></i>Contact
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary-500">
+                                    <i class="fas fa-envelope text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase font-semibold">
+                                        Email</p>
+                                    <a href="mailto:satyvinod789@gmail.com"
+                                        class="font-medium hover:text-primary-500">satyvinod789@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary-500">
+                                    <i class="fas fa-phone text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase font-semibold">
+                                        Phone</p>
+                                    <p class="font-medium">8606084949</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary-500">
+                                    <i class="fas fa-map-marker-alt text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase font-semibold">
+                                        Location</p>
+                                    <p class="font-medium">Manglore, Karnataka, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-heading font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-code text-primary-500"></i>Skills
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>HTML/CSS/JS</span>
+                                    <span class="text-xs text-slate-500">85%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-2 rounded-full"
+                                        style="width:90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>C / C++</span>
+                                    <span class="text-xs text-slate-500">75%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-2 rounded-full"
+                                        style="width:85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>Problem Solving</span>
+                                    <span class="text-xs text-slate-500">70%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-2 rounded-full"
+                                        style="width:80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                            <span
+                                class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700">Teamwork</span>
+                            <span
+                                class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700">Communication</span>
+                            <span
+                                class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700">Git</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="lg:col-span-8">
+                    <div class="glass-card p-7">
+                        <h3
+                            class="text-xl font-heading font-bold mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
+                            <i class="fas fa-graduation-cap text-primary-500"></i>Education
+                        </h3>
+
+                        <div class="relative border-l-2 border-slate-200 dark:border-slate-700 ml-3 space-y-6">
+                            <div class="relative pl-7">
+                                <div
+                                    class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-white dark:bg-slate-800 border-2 border-primary-500">
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:justify-between mb-1">
+                                    <h4 class="text-lg font-bold">B.E. Computer Science</h4>
+                                    <span
+                                        class="text-xs font-medium px-2 py-1 rounded bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
+                                        2023 - 2027
+                                    </span>
+                                </div>
+                                <p class="text-primary-600 dark:text-primary-400 text-sm mb-1">
+                                    Canara Engineering College
+                                </p>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">
+                                    Pursuing Bachelor of Engineering in Computer Science with focus on core
+                                    programming, data structures, and web development.
+                                </p>
+                            </div>
+
+                            <div class="relative pl-7">
+                                <div
+                                    class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600">
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:justify-between mb-1">
+                                    <h4 class="text-lg font-bold">Pre-University Course (PUC)</h4>
+                                    <span
+                                        class="text-xs font-medium px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                        Completed
+                                    </span>
+                                </div>
+                                <p class="text-primary-600 dark:text-primary-400 text-sm mb-1">
+                                    KV-2,NSB,Vishakapatnam
+                                </p>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">
+                                    Completed PUC with Science stream (PCMB).
+                                </p>
+                            </div>
+
+                            <div class="relative pl-7">
+                                <div
+                                    class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600">
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:justify-between mb-1">
+                                    <h4 class="text-lg font-bold">Higher Secondary School (CBSE)</h4>
+                                    <span
+                                        class="text-xs font-medium px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                        Completed
+                                    </span>
+                                </div>
+                                <p class="text-primary-600 dark:text-primary-400 text-sm mb-1">
+                                    KV-2,NSB,Viskakapatnam
+                                </p>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">
+                                    Completed high school education with distinction.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIO DATA -->
+        <section id="bioPage" class="page">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card overflow-hidden">
+                    <div
+                        class="p-6 border-b border-slate-100 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 flex justify-between items-center">
+                        <h2 class="text-xl font-heading font-bold flex items-center gap-2">
+                            <i class="fas fa-fingerprint text-primary-500"></i>Bio-Data
+                        </h2>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 text-sm">
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-semibold mb-1">
+                                    Full Name</p>
+                                <div
+                                    class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                                    <i class="fas fa-user text-slate-400"></i>
+                                    <span class="font-medium">Satyam Vinod Naik</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-semibold mb-1">
+                                    Date of Birth</p>
+                                <div
+                                    class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                                    <i class="fas fa-calendar text-slate-400"></i>
+                                    <span class="font-medium">04 October 2005</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-semibold mb-1">
+                                    Gender</p>
+                                <div
+                                    class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                                    <i class="fas fa-venus-mars text-slate-400"></i>
+                                    <span class="font-medium">Male</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-semibold mb-1">
+                                    Nationality</p>
+                                <div
+                                    class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                                    <i class="fas fa-flag text-slate-400"></i>
+                                    <span class="font-medium">Indian</span>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <p class="text-xs text-slate-500 uppercase font-semibold mb-1">
+                                    Languages Known</p>
+                                <div
+                                    class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                                    <i class="fas fa-language text-slate-400"></i>
+                                    <span class="font-medium">English, Hindi, Kannada</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-semibold mb-1">
+                                    Father's Name</p>
+                                <div
+                                    class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark;border-slate-700">
+                                    <i class="fas fa-male text-slate-400"></i>
+                                    <span class="font-medium">Vinod V Naik</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-semibold mb-1">
+                                    Mother's Name</p>
+                                <div
+                                    class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                                    <i class="fas fa-female text-slate-400"></i>
+                                    <span class="font-medium">Sonal V Naik</span>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <p class="text-xs text-slate-500 uppercase font-semibold mb-1">
+                                    Hobbies</p>
+                                <div class="flex flex-wrap gap-2 mt-1">
+                                    <span
+                                        class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-sm flex items-center gap-2">
+                                        <i class="fas fa-code text-primary-500"></i>Coding
+                                    </span>
+                                    <span
+                                        class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-sm flex items-center gap-2">
+                                        <i class="fas fa-music text-pink-500"></i>Music
+                                    </span>
+                                    <span
+                                        class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-sm flex items-center gap-2">
+                                        <i class="fas fa-mountain text-emerald-500"></i>Trekking
+                                    </span>
+                                    <span
+                                        class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-sm flex items-center gap-2">
+                                        <i class="fas fa-paintbrush text-voilet-500"></i>Sketching
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="glass border-t border-slate-200 dark:border-slate-700 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
+            <p class="text-slate-500 dark:text-slate-400">
+                © 2025 <span class="font-bold text-slate-700 dark:text-slate-200">Portfolio</span>.
+                All rights reserved.
+            </p>
+            <div class="flex gap-4">
+                <a href="https://github.com/SatyamVinodNaik" class="text-slate-400 hover:text-primary-500"><i
+                        class="fab fa-github text-lg"></i></a>
+                <a href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile" class="text-slate-400 hover:text-primary-500"><i
+                        class="fab fa-linkedin text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script>
+        $(function () {
+            // mobile menu
+            $("#mobileMenuBtn").click(function () {
+                $("#mobileNav").toggleClass("hidden");
+            });
+
+            // nav + slide-up animation
+            $(".nav-btn").click(function () {
+                const target = $(this).data("target");
+                const $page = $("#" + target);
+
+                // highlight buttons
+                $(".nav-btn")
+                    .removeClass("bg-white dark:bg-slate-700 shadow-sm text-primary-600 dark:text-white")
+                    .addClass("text-slate-600 dark:text-slate-300");
+                $(`.nav-btn[data-target='${target}']`)
+                    .removeClass("text-slate-600 dark:text-slate-300")
+                    .addClass("bg-white dark:bg-slate-700 shadow-sm text-primary-600 dark:text-white");
+
+                // change page
+                $(".page").removeClass("active-page");
+                $page.addClass("active-page animate-slide-up");
+
+                // remove animation class after it finishes (one time feel)
+                setTimeout(() => $page.removeClass("animate-slide-up"), 600);
+
+                window.scrollTo(0, 0);
+                $("#mobileNav").addClass("hidden");
+            });
+
+            // theme toggle
+            function updateThemeIcon(isDark) {
+                const icon = $("#themeToggle i");
+                if (isDark) {
+                    icon.removeClass("fa-moon").addClass("fa-sun");
+                    $("body").addClass("dark");
+                } else {
+                    icon.removeClass("fa-sun").addClass("fa-moon");
+                    $("body").removeClass("dark");
+                }
+            }
+
+            $("#themeToggle").click(function () {
+                const isDark = $("body").hasClass("dark");
+                updateThemeIcon(!isDark);
+            });
+        });
+    </script>
+</body>
+
+</html>
